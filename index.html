@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>縦書き原稿用紙エディタ</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+    }    
+
+    #ybd {                          /*YearBookData 22 x 27行*/
+        width: 649px;               /*649px = 27行 x 24px + 1px（罫線１本分）*/
+        height: 529px;              /*529px = 22行 x 24px + 1px（罫線１本分）*/
+        background: #ffffff;
+        background-image:
+            linear-gradient(#f1c79d 1px, transparent 0),
+            linear-gradient(90deg, #ed9a46 1px, transparent 0);
+        background-size: 24px 24px;
+
+        font-size: 24px;            /*文字サイズ*/
+        font-family: serif;         /*明朝体指定*/
+        writing-mode: vertical-rl;  /*vertical right to left*/
+        text-orientation: upright;  /*半角英数字も縦書きに*/ 
+        line-height: 1em;
+        overflow-x: scroll;
+    }
+
+    #menu {
+        margin: 4px;
+        text-align: center;
+    }
+    .btn {
+        margin: 5px;
+        padding: 2px 3px;
+        text-decoration :none;
+        text-align: center;
+        transition: .4s;
+        box-shadow: 5px 5px 5px rgba(0,0,0,0.3);    /*--水平方向 垂直方向 影のぼかし 色--*/ 
+    }
+    .btn:hover {
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    p {
+        font-family: serif;
+        font-size: 34px;
+        writing-mode: vertical-rl; 
+
+    }
+    </style>
+</head>
+
+
+<body>
+    <div id="ybd" contenteditable="true" spellcheck="false" autofocus></div>
+    <div id="menu">
+        <p>卒業文集エディタ</p><br>22x27<br>行<br><br>
+        <input type="button" value="保存" class="btn" onclick=save();></input><br>
+        <input type="button" value="読込" class="btn" onclick=load();></input><br>
+    </div>
+    
+    <script>
+        function load() {               // データ読込
+            let yearbookData = "";
+            if(!localStorage.getItem('yearbookData')) {
+                yearbookData = "文集データは登録されていません。";
+            } else {
+                yearbookData = localStorage.getItem('yearbookData');
+            }
+            document.getElementById("ybd").innerHTML = yearbookData;
+        }
+
+        function save() {               //データ保存
+            let yearbookData = document.getElementById("ybd").innerHTML;
+            localStorage.setItem('yearbookData', yearbookData);
+        }
+
+    </script>
+
+</body>
+</html>
